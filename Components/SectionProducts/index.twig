@@ -6,12 +6,18 @@
 {% block container %}
 <div class="container">
 
-	<header class="{{ local_namespace }}__header">
-		<h2 class="{{ local_namespace }}__heading">{{ featured_products_heading ?: featured_products_heading_default }}</h2>
-		{% if featured_products_intro %}
-			<p class="{{ local_namespace }}__intro">{{ featured_products_intro }}</p>
-		{% endif %}
-	</header>
+	{# A heading of just a space hides the default heading (e.g. the Contact page cards). #}
+	{% set section_heading = (featured_products_heading ?: featured_products_heading_default)|trim %}
+	{% if section_heading or featured_products_intro %}
+		<header class="{{ local_namespace }}__header">
+			{% if section_heading %}
+				<h2 class="{{ local_namespace }}__heading">{{ section_heading }}</h2>
+			{% endif %}
+			{% if featured_products_intro %}
+				<p class="{{ local_namespace }}__intro">{{ featured_products_intro }}</p>
+			{% endif %}
+		</header>
+	{% endif %}
 
 	<div class="{{ local_namespace }}__grid">
 		{% for product in products %}
