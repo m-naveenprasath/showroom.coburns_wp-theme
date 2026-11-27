@@ -4,7 +4,7 @@
 	<ol class="breadcrumb">
 		{% for post in parent_posts %}
 		<li class="breadcrumb-item">
-			<a href="{{ post.link }}" >{{ post.title }}</a>
+			<a href="{{ breadcrumb_links[post.id]|default(post.link) }}" >{{ post.title }}</a>
 		</li>
 		{% endfor %}
 

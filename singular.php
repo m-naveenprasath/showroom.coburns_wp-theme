@@ -34,6 +34,21 @@ if ( !empty($parents) ) {
     array_unshift( $parents, (int) get_option( 'page_on_front' ) );
 
     $context['parent_posts'] = new PostQuery( $parents );
+
+    // Breadcrumb link overrides (source page slug => target page slug).
+    // "Trends & Collections" is an empty, noindexed container page for the style/collection
+    // pages, so its crumb points to the "By Style" landing page instead.
+    $breadcrumbLinkOverrides = [
+        'trends-collections' => 'by-style',
+    ];
+    $context['breadcrumb_links'] = [];
+    foreach ( $breadcrumbLinkOverrides as $fromSlug => $toSlug ) {
+        $fromPage = get_page_by_path( $fromSlug );
+        $toPage   = get_page_by_path( $toSlug );
+        if ( $fromPage && $toPage && in_array( $fromPage->ID, $parents ) ) {
+            $context['breadcrumb_links'][ $fromPage->ID ] = get_permalink( $toPage );
+        }
+    }
 }
 
 Timber::render( array(
